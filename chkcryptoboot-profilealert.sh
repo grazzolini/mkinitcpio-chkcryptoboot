@@ -18,6 +18,6 @@ fi
 
 #will never hit if the check above succeeded.
 echo -e "CHKCRYPTOBOOT ALERT!\n"
-echo -e "You boot partition was probably bypassed!\n"
-echo "Please check your kernel cmdline and your chckcryptobook configuration!"
+echo -e "You boot partition has probably been compromised!\n"
+echo "Please check your kernel cmdline and your chkcryptoboot configuration!"
 return 1

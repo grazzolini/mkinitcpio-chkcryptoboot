@@ -3,6 +3,7 @@
 check_mbr ()
 {
     if [ -n "$BOOTDISK" -a -s /etc/chkcryptoboot/disk-head.sha512 ]; then
+	resolve_device "${BOOTDISK}"
 	dd if=$BOOTDISK of=/etc/chkcryptoboot/disk-head bs=446 count=1
 	cd /etc/chkcryptoboot
 	sha512sum -c disk-head.sha512
@@ -22,6 +23,8 @@ check_mbr ()
 check_efi ()
 {
     if [ -n "$ESP" -a -s /etc/chkcryptoboot/efistub.sha512 ]; then
+	device=`findmnt ${ESP} --fstab -o source -n`
+	resolve_device "${device}"
 	mount $ESP
 	sha512sum -c /etc/chkcryptoboot/efistub.sha512
 	if [ $? -ne 0 ]; then

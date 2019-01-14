@@ -67,6 +67,10 @@ build ()
       return 1
   fi
   
+  if [ "$SECRETMESSAGE" = "CONFIGURE SECRET MESSAGE IN \"/etc/default/chkcryptoboot.conf\" AND RUN \"sudo mkinitcpio -p linux\"" ]; then
+      warning "Configure SECRETMESSAGE to detect phishing attacks"
+  fi
+  
   add_binary /usr/bin/sha512sum
   add_file /etc/default/chkcryptoboot.conf /etc/chkcryptoboot
 

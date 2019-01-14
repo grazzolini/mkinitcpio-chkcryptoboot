@@ -71,6 +71,7 @@ run_hook ()
 {
     if [ -s /etc/chkcryptoboot/chkcryptoboot.conf ]; then
 	source /etc/chkcryptoboot/chkcryptoboot.conf
+	echo -e "\n$SECRETMESSAGE\n"
 	if [ $BOOTMODE = "mbr" ]; then
 	    check_mbr
 	    mbr_check=$?

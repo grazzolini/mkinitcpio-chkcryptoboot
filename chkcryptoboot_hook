@@ -12,7 +12,7 @@ check_mbr ()
             cd -
 	    return 1
 	else
-	    echo "Your boot loader code mbr hash was verified successfully."
+	    echo "Your boot loader code MBR hash has been successfully verified."
             cd -
 	    return 0
 	fi
@@ -29,7 +29,7 @@ check_efi ()
 	    echo -e "CHANGES HAVE BEEN DETECTED IN YOUR BOOT LOADER EFISTUB!\n"
 	    return 1
 	else
-	    echo "Your boot loader efistub hash was verified successfully."
+	    echo "Your boot loader EFISTUB hash has been successfully verified."
 	    return 0
 	fi
     fi
@@ -41,15 +41,15 @@ check_cmdline ()
 	#checks if the name value pair was configured and checks for them in the kernel's cmdline
 	for param in `cat /proc/cmdline` ; do
 	    if [ $param = $CMDLINE_NAME=$CMDLINE_VALUE ]; then
-		echo "Your kernel cmdline contain the correct parameters."
+		echo "Your kernel cmdline contains the correct parameters."
 		return 0
 	    fi
 	done
     fi
     echo -e "\nCHKCRYPTOBOOT ALERT!\n"
-    echo -e "YOUR KERNEL CMDLINE DO NOT CONTAIN THE PARAMETERS THAT ARE IN\n"
-    echo -e "THE CHKCRYPTOBOOT CONFIGURATION!\n"
-    echo -e "THIS INDICATES YOUR BOOT LOADER CONFIGURATION WAS PROBABLY BYPASSED!\n"
+    echo -e "YOUR KERNEL CMDLINE DOES NOT CONTAIN THE PARAMETERS\n"
+    echo -e "FROM THE CHKCRYPTOBOOT CONFIGURATION!\n"
+    echo -e "IT PROBABLY MEANS THAT YOUR BOOT LOADER HAS BEEN COMPROMISED!\n"
     return 1
 }
 
@@ -88,7 +88,7 @@ run_hook ()
 	    fi
 	else
 	    echo -e "\nCHKCRYPTOBOOT WARNING!\n"
-	    echo -e "YOUR CHKCRYPTOBOOT CONFIGURATION CONTAIN ERRORS!"
+	    echo -e "YOUR CHKCRYPTOBOOT CONFIGURATION CONTAINS ERRORS!"
 	    warning_confirm
 	fi
     fi

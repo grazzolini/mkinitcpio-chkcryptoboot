@@ -63,7 +63,7 @@ build ()
 	  return 1
       fi
   else
-      error "NO BOOTMODE configured; exit"
+      error "No BOOTMODE configured; exit"
       return 1
   fi
   
@@ -81,7 +81,7 @@ build ()
 help ()
 {
     cat<<HELPEOF
-This hook create hashes of the bootloader code, and tries to warn the user
-not to type it's root luks password in case of a compromised boot loader.
+This hook creates hashes of the boot loader code, and tries to warn the user
+not to type his root container password in case of a compromised boot loader.
 HELPEOF
 }

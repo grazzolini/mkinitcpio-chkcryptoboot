@@ -7,7 +7,7 @@ check_mbr ()
 	cd /etc/chkcryptoboot
 	sha512sum -c disk-head.sha512
 	if [ $? -ne 0 ]; then
-	    echo -e "\nCHKCRYPTOBOOT ALERT!\n"
+	    echo -e "\n\e[1;41mCHKCRYPTOBOOT ALERT\x21\e[0m\n"
 	    echo -e "CHANGES HAVE BEEN DETECTED IN THE BOOT LOADER CODE INSTALLED IN YOUR MBR!\n"
             cd -
 	    return 1
@@ -30,7 +30,7 @@ check_core ()
 	cd /etc/chkcryptoboot
 	sha512sum -c grub-core.sha512
 	if [ $? -ne 0 ]; then
-	    echo -e "\nCHKCRYPTOBOOT ALERT!\n"
+	    echo -e "\n\e[1;41mCHKCRYPTOBOOT ALERT\x21\e[0m\n"
 	    echo -e "CHANGES HAVE BEEN DETECTED IN THE BOOT LOADER CORE!\n"
             cd -
 	    return 1
@@ -49,7 +49,7 @@ check_efi ()
 	mount $ESP
 	sha512sum -c /etc/chkcryptoboot/efistub.sha512
 	if [ $? -ne 0 ]; then
-	    echo -e "\nCHKCRYPTOBOOT ALERT!\n"
+	    echo -e "\n\e[1;41mCHKCRYPTOBOOT ALERT\x21\e[0m\n"
 	    echo -e "CHANGES HAVE BEEN DETECTED IN YOUR BOOT LOADER EFISTUB!\n"
 	    return 1
 	else
@@ -70,7 +70,7 @@ check_cmdline ()
 	    fi
 	done
     fi
-    echo -e "\nCHKCRYPTOBOOT ALERT!\n"
+    echo -e "\n\e[1;41mCHKCRYPTOBOOT ALERT\x21\e[0m\n"
     echo -e "YOUR KERNEL CMDLINE DO NOT CONTAIN THE PARAMETERS THAT ARE IN\n"
     echo -e "THE CHKCRYPTOBOOT CONFIGURATION!\n"
     echo -e "THIS INDICATES YOUR BOOT LOADER CONFIGURATION WAS PROBABLY BYPASSED!\n"

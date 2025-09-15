@@ -17,7 +17,7 @@ if [ -n "$CMDLINE_NAME" -a -n "$CMDLINE_VALUE" ]; then
 fi
 
 #will never hit if the check above succeeded.
-echo -e "CHKCRYPTOBOOT ALERT!\n"
+echo -e "\e[1;41mCHKCRYPTOBOOT ALERT\x21\e[0m\n"
 echo -e "You boot partition was probably bypassed!\n"
 echo "Please check your kernel cmdline and your chckcryptobook configuration!"
 return 1
